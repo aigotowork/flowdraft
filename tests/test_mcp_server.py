@@ -227,9 +227,11 @@ def test_mcp_error_payload_includes_actionable_hint(workspace: Workbench):
 def test_cli_mcp_help_and_invalid_transport():
     help_res = runner.invoke(app, ["mcp", "--help"])
     assert help_res.exit_code == 0
-    assert "--transport" in help_res.output
-    assert "--host" in help_res.output
-    assert "--port" in help_res.output
+    # Rich styles the two hyphens separately on GitHub Actions.
+    help_text = re.sub(r"\x1b\[[0-9;]*m", "", help_res.output)
+    assert "--transport" in help_text
+    assert "--host" in help_text
+    assert "--port" in help_text
 
     bad = runner.invoke(app, ["mcp", "--transport", "bogus"])
     assert bad.exit_code == 2
