@@ -25,7 +25,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<9"]
+dev = ["pytest>=8,<10"]
 e2e = ["playwright>=1.50,<2"]
 vision = ["opencv-python-headless>=4.10,<5", "rembg[cpu]>=2.0.59,<3"]
 
