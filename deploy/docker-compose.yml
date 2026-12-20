@@ -1,0 +1,31 @@
+services:
+  flowdraft-review:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web-review
+    image: flowdraft-studio-review:local
+    container_name: flowdraft-studio-review
+    network_mode: host
+    restart: unless-stopped
+    profiles: [review]
+
+  flowdraft:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: flowdraft-studio:local
+    container_name: flowdraft-studio
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      FLOWDRAFT_HOME: /data
+      FLOWDRAFT_PROVIDER: mock
+      FLOWDRAFT_INTELLIGENCE: mock
+      HOST: 0.0.0.0
+      PORT: 8767
+    volumes:
+      - flowdraft-data:/data
+
+volumes:
+  flowdraft-data:

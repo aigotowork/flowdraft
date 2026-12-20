@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.canvas-dot-grid {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--bg-dot) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+
+.checkerboard-bg {
+  background-color: var(--checker-b);
+  background-image:
+    linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+}
+
+/* Compact Markdown styling inside Copilot Drawer */
+.copilot-md {
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+.copilot-md p {
+  margin: 0 0 0.5rem;
+}
+.copilot-md p:last-child {
+  margin-bottom: 0;
+}
+.copilot-md ul,
+.copilot-md ol {
+  margin: 0.35rem 0 0.5rem;
+  padding-left: 1.2rem;
+}
+.copilot-md li {
+  margin-bottom: 0.2rem;
+}
+.copilot-md strong {
+  font-weight: 650;
+  color: var(--text);
+}
+.copilot-md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+}
+.copilot-md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 12px;
+}
+.copilot-md th,
+.copilot-md td {
+  border: 1px solid var(--border-strong);
+  padding: 4px 7px;
+  text-align: left;
+}
+.copilot-md th {
+  background: var(--bg-elevated);
+  font-weight: 600;
+}
+
+/* React Flow Studio polish */
+.react-flow__node {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.react-flow__controls {
+  box-shadow: var(--shadow-float);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-panel-solid);
+}
+.react-flow__controls-button {
+  background: var(--bg-panel-solid);
+  color: var(--text-muted);
+  border-bottom-color: var(--border);
+}
+.react-flow__controls-button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+.react-flow__minimap {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  background: var(--bg-panel) !important;
+}
+[data-theme="dark"] .react-flow__minimap-mask {
+  fill: rgba(12, 16, 23, 0.72);
+}
+
+/* Native select option legibility in dark mode */
+[data-theme="dark"] select option {
+  background-color: var(--bg-panel-solid);
+  color: var(--text);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.52);
+}

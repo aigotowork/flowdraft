@@ -1,0 +1,7179 @@
+{
+  "components": {
+    "schemas": {
+      "AcceptStyleRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "pages": {
+            "description": "确认与当前 active StyleDNA 一致的逻辑页面 ID 列表（1–50 个）。用于人工确认既有页面已是期望风格，免于重绘。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Pages",
+            "type": "array"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "pages"
+        ],
+        "title": "AcceptStyleRequest",
+        "type": "object"
+      },
+      "AgentChatRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "max_turns": {
+            "anyOf": [
+              {
+                "maximum": 30.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "单轮最大自主工具步数；省略时使用 config.toml 的 intelligence.copilot_max_turns。",
+            "title": "Max Turns"
+          },
+          "message": {
+            "description": "用户给 Design Copilot 的自然语言设计指令或问题。",
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "当前活跃项目 ID（可选）。",
+            "title": "Project"
+          },
+          "selected_artboards": {
+            "description": "当前画布上选中的画板 ID 列表（作为 Agent 触发指针，Agent 可按需深入拉取图片与语义）。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Selected Artboards",
+            "type": "array"
+          },
+          "session": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选已有会话 ID；省略时自动创建新持久化会话。",
+            "title": "Session"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "当前画布所在阶段视图（explore/prototype/system/assets/all）。",
+            "title": "Stage"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "AgentChatRequest",
+        "type": "object"
+      },
+      "AgentSessionCreateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选绑定的项目 ID。",
+            "title": "Project"
+          },
+          "title": {
+            "default": "新设计会话",
+            "description": "会话标题。",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "title": "AgentSessionCreateRequest",
+        "type": "object"
+      },
+      "AgentSessionDeleteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "session": {
+            "description": "要删除的会话 ID。",
+            "minLength": 1,
+            "title": "Session",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session"
+        ],
+        "title": "AgentSessionDeleteRequest",
+        "type": "object"
+      },
+      "AgentSessionGetRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "session": {
+            "description": "会话 ID。",
+            "minLength": 1,
+            "title": "Session",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session"
+        ],
+        "title": "AgentSessionGetRequest",
+        "type": "object"
+      },
+      "AgentSessionListRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "按项目 ID 过滤会话；省略则返回全部会话。",
+            "title": "Project"
+          }
+        },
+        "title": "AgentSessionListRequest",
+        "type": "object"
+      },
+      "AnalyzeArtboardRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "要执行 VLM 视觉语义解析的画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "async_mode": {
+            "default": false,
+            "description": "为 true 时后台异步执行 VLM 语义解析并立即返回 job 与 stream_url。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "goal": {
+            "default": "",
+            "description": "可选额外评审或解析关注点。",
+            "title": "Goal",
+            "type": "string"
+          },
+          "sync_links": {
+            "default": true,
+            "description": "是否将识别出的交互热区自动同步到项目原型跳转图。",
+            "title": "Sync Links",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "artboard"
+        ],
+        "title": "AnalyzeArtboardRequest",
+        "type": "object"
+      },
+      "AnalyzeStyleRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "要提炼结构化设计 Token 的主画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "description": "可选风格名称。",
+            "title": "Name",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "reference_artboards": {
+            "description": "可选额外参考画板 ID 列表，用于聚合多页组件提炼更完整的设计 Token。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Reference Artboards",
+            "type": "array"
+          },
+          "style_id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选指定要更新的 StyleDNA ID；省略时自动更新或创建。",
+            "title": "Style Id"
+          }
+        },
+        "required": [
+          "project",
+          "artboard"
+        ],
+        "title": "AnalyzeStyleRequest",
+        "type": "object"
+      },
+      "AnchorStyleRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "analyze": {
+            "default": false,
+            "description": "是否同时调用 VLM 视觉分析自动提炼完整 DesignTokens。",
+            "title": "Analyze",
+            "type": "boolean"
+          },
+          "artboard": {
+            "description": "作为视觉风格锚点的画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "name": {
+            "default": "主视觉方向",
+            "description": "风格 DNA 名称。",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "rules": {
+            "default": "",
+            "description": "补充的视觉语言说明（色彩、字体、圆角、材质等）。",
+            "title": "Rules",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "artboard"
+        ],
+        "title": "AnchorStyleRequest",
+        "type": "object"
+      },
+      "ArtboardImportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ArtboardKind",
+            "default": "imported",
+            "description": "画板类型。"
+          },
+          "name": {
+            "default": "参考图",
+            "description": "画板名称。",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "project": {
+            "description": "所属项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "source": {
+            "description": "本地图片路径或公网 HTTP(S) 图片 URL。",
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "source"
+        ],
+        "title": "ArtboardImportRequest",
+        "type": "object"
+      },
+      "ArtboardKind": {
+        "enum": [
+          "exploration",
+          "explore_sheet",
+          "screen",
+          "flow_sheet",
+          "state",
+          "system_board",
+          "asset_sheet",
+          "component",
+          "imported"
+        ],
+        "title": "ArtboardKind",
+        "type": "string"
+      },
+      "ArtboardStatus": {
+        "enum": [
+          "candidate",
+          "pinned",
+          "archived"
+        ],
+        "title": "ArtboardStatus",
+        "type": "string"
+      },
+      "ArtboardUpdateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "新名称。",
+            "title": "Name"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ArtboardStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "状态：candidate、pinned 或 archived。"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "画布 X 坐标。",
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "画布 Y 坐标。",
+            "title": "Y"
+          }
+        },
+        "required": [
+          "artboard"
+        ],
+        "title": "ArtboardUpdateRequest",
+        "type": "object"
+      },
+      "AssetCategory": {
+        "enum": [
+          "icon",
+          "widget",
+          "illustration",
+          "tutorial",
+          "component",
+          "sticker",
+          "object"
+        ],
+        "title": "AssetCategory",
+        "type": "string"
+      },
+      "AssetSheetRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "async_mode": {
+            "default": false,
+            "description": "是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切割与页面同步。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "auto_extract": {
+            "default": true,
+            "description": "生成完成后是否自动检测所有元素边界并拆解为独立素材。",
+            "title": "Auto Extract",
+            "type": "boolean"
+          },
+          "canvas_bg": {
+            "default": "#FFFFFF",
+            "description": "素材隔离底色，默认纯白 #FFFFFF，便于自动检测与去背。",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "title": "Canvas Bg",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/AssetCategory",
+            "default": "icon",
+            "description": "素材类别：icon、widget、illustration、tutorial、component、sticker、object。"
+          },
+          "execute": {
+            "default": true,
+            "description": "是否立即执行生成；设为 false 仅返回编译后的生成计划预览。",
+            "title": "Execute",
+            "type": "boolean"
+          },
+          "image_size": {
+            "$ref": "#/components/schemas/ImageSize",
+            "default": "4K",
+            "description": "生成分辨率档位：1K、2K 或 4K，默认 4K。"
+          },
+          "items": {
+            "description": "要一次性在一张隔离画布上生成的同风格素材列表。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "reference_artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选额外参考画板 ID。",
+            "title": "Reference Artboard"
+          },
+          "remove_bg": {
+            "default": true,
+            "description": "自动提取时是否同步执行本地去背输出透明 PNG。",
+            "title": "Remove Bg",
+            "type": "boolean"
+          },
+          "style_dna": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选风格 DNA ID；省略时自动继承项目默认风格。",
+            "title": "Style Dna"
+          },
+          "style_note": {
+            "default": "",
+            "description": "可选风格补充（如 极简线性、3D 磨砂玻璃、暖纸扁平插画）。",
+            "title": "Style Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "items"
+        ],
+        "title": "AssetSheetRequest",
+        "type": "object"
+      },
+      "AuditFlowRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboards": {
+            "description": "要进行跨页一致性与流程连贯性审计的画板 ID 列表（2–6 张）。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 6,
+            "minItems": 2,
+            "title": "Artboards",
+            "type": "array"
+          },
+          "goal": {
+            "default": "",
+            "description": "可选额外审计关注点（如底部导航一致性、数据字段承接、暗色对比度）。",
+            "title": "Goal",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "artboards"
+        ],
+        "title": "AuditFlowRequest",
+        "type": "object"
+      },
+      "BatchArtboardActionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "description": "批量治理动作：analyze(批量 VLM 视觉解析与同步热区)、archive(批量归档)、pin(批量钉选)、candidate(恢复候选)。",
+            "pattern": "^(analyze|archive|pin|candidate)$",
+            "title": "Action",
+            "type": "string"
+          },
+          "artboards": {
+            "description": "要批量治理的画板 ID 列表（1–12 张）。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Artboards",
+            "type": "array"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "artboards",
+          "action"
+        ],
+        "title": "BatchArtboardActionRequest",
+        "type": "object"
+      },
+      "BatchTransformRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "adopt": {
+            "default": false,
+            "description": "非状态衍生场景下，是否自动将变换后的新画板采纳为各 Page 主版本。",
+            "title": "Adopt",
+            "type": "boolean"
+          },
+          "artboards": {
+            "description": "要执行同一全局变换的源画板 ID 列表（1–4 张，支持 4K 合图批处理确保跨页绝对一致）。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Artboards",
+            "type": "array"
+          },
+          "async_mode": {
+            "default": false,
+            "description": "是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切割与页面同步。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "auto_extract": {
+            "default": true,
+            "description": "sheet 模式下是否自动切割为独立画板并回挂对应父血缘与 Page。",
+            "title": "Auto Extract",
+            "type": "boolean"
+          },
+          "canvas_bg": {
+            "default": "#CBD5E1",
+            "description": "sheet 模式下的隔离底色。",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "title": "Canvas Bg",
+            "type": "string"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "跨页统一执行的全局视觉或结构修改指令（如：将底部 4 Tab 统一精简为 3 Tab）。",
+            "title": "Change"
+          },
+          "execute": {
+            "default": true,
+            "description": "是否立即执行生成；设为 false 仅返回编译后的生成计划预览。",
+            "title": "Execute",
+            "type": "boolean"
+          },
+          "image_size": {
+            "$ref": "#/components/schemas/ImageSize",
+            "default": "4K",
+            "description": "生成分辨率档位：1K、2K 或 4K，默认 4K。"
+          },
+          "mode": {
+            "default": "sheet",
+            "description": "sheet(默认，多页同张 4K 合图变换并自动切割，跨页风格最一致且省成本) 或 individual(逐页精绘)。",
+            "pattern": "^(sheet|individual)$",
+            "title": "Mode",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "跨页统一衍生的目标状态（如：dark / empty / loading / error）。",
+            "title": "State"
+          }
+        },
+        "required": [
+          "project",
+          "artboards"
+        ],
+        "title": "BatchTransformRequest",
+        "type": "object"
+      },
+      "BlockDeleteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "block": {
+            "description": "要删除的 DesignBlock ID。",
+            "minLength": 1,
+            "title": "Block",
+            "type": "string"
+          }
+        },
+        "required": [
+          "block"
+        ],
+        "title": "BlockDeleteRequest",
+        "type": "object"
+      },
+      "BlockListRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "pattern": "^(draft|canonical|deprecated)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选按状态过滤。",
+            "title": "Status"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "BlockListRequest",
+        "type": "object"
+      },
+      "BlockUpsertRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "block": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选既有 DesignBlock ID；传入则更新，省略则按名称匹配或新建。",
+            "title": "Block"
+          },
+          "bound_entities": {
+            "description": "绑定的 DomainEntity 名称或 ID（数据驱动真源）。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bound Entities",
+            "type": "array"
+          },
+          "category": {
+            "default": "business_block",
+            "description": "类别：business_block / component / navigation / feedback / data_display。",
+            "pattern": "^(business_block|component|navigation|feedback|data_display)$",
+            "title": "Category",
+            "type": "string"
+          },
+          "crop_bbox": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选局部裁切百分比框 {x_pct, y_pct, w_pct, h_pct}（0–100）；传入时自动从 reference_artboard 裁切独立高清业务块 PNG 作为视觉真源。",
+            "title": "Crop Bbox"
+          },
+          "description": {
+            "default": "",
+            "description": "业务块职责与承载信息说明。",
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "description": "业务块或组件名称，例如 冲煮配方卡片 / 筛选工具栏。",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "reference_artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选视觉真源画板 ID；编译引用该业务块的页面时自动挂载为 COMPONENT_PATTERN。",
+            "title": "Reference Artboard"
+          },
+          "slots": {
+            "description": "内部信息槽位，例如 title / metrics_row / badge / primary_cta。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Slots",
+            "type": "array"
+          },
+          "states": {
+            "description": "状态列表，例如 default / selected / empty / loading。",
+            "items": {
+              "type": "string"
+            },
+            "title": "States",
+            "type": "array"
+          },
+          "status": {
+            "default": "canonical",
+            "description": "状态：draft / canonical（已定稿，自动注入编译）/ deprecated。",
+            "pattern": "^(draft|canonical|deprecated)$",
+            "title": "Status",
+            "type": "string"
+          },
+          "usage_rules": {
+            "default": "",
+            "description": "跨页复用约束与视觉一致性规则。",
+            "title": "Usage Rules",
+            "type": "string"
+          },
+          "variants": {
+            "description": "变体列表，例如 compact / expanded / dark。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Variants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project",
+          "name"
+        ],
+        "title": "BlockUpsertRequest",
+        "type": "object"
+      },
+      "BoundingBoxInput": {
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "description": "高度(px)。",
+            "exclusiveMinimum": 0.0,
+            "title": "Height",
+            "type": "integer"
+          },
+          "name": {
+            "description": "提取后的元素或画板名称。",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "width": {
+            "description": "宽度(px)。",
+            "exclusiveMinimum": 0.0,
+            "title": "Width",
+            "type": "integer"
+          },
+          "x": {
+            "description": "左上角 X 坐标(px)。",
+            "minimum": 0.0,
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "description": "左上角 Y 坐标(px)。",
+            "minimum": 0.0,
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "title": "BoundingBoxInput",
+        "type": "object"
+      },
+      "CatalogOperationSpec": {
+        "description": "Operation metadata entry returned in GET /api/catalog.",
+        "properties": {
+          "example": {
+            "additionalProperties": true,
+            "title": "Example",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "title": "Schema",
+            "type": "object"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "summary",
+          "schema"
+        ],
+        "title": "CatalogOperationSpec",
+        "type": "object"
+      },
+      "CatalogResponse": {
+        "description": "Typed response contract for GET /api/catalog.",
+        "properties": {
+          "intelligence": {
+            "title": "Intelligence",
+            "type": "string"
+          },
+          "intelligence_model": {
+            "title": "Intelligence Model",
+            "type": "string"
+          },
+          "mcp_url": {
+            "title": "Mcp Url",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "openapi_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Openapi Url"
+          },
+          "operations": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CatalogOperationSpec"
+            },
+            "title": "Operations",
+            "type": "object"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "provider",
+          "model",
+          "intelligence",
+          "intelligence_model",
+          "mcp_url",
+          "operations"
+        ],
+        "title": "CatalogResponse",
+        "type": "object"
+      },
+      "ConfigResetRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "section": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ui",
+                  "defaults",
+                  "provider",
+                  "intelligence",
+                  "vision",
+                  "workspace"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选指定要恢复默认值的配置段；省略则重置全部配置段（保留 provider.api_key 与未知段）。",
+            "title": "Section"
+          }
+        },
+        "title": "ConfigResetRequest",
+        "type": "object"
+      },
+      "ConfigTestRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "default": "all",
+            "description": "要探测连通性的目标引擎：all / provider / intelligence。",
+            "enum": [
+              "all",
+              "provider",
+              "intelligence"
+            ],
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "title": "ConfigTestRequest",
+        "type": "object"
+      },
+      "ConfigUpdateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "defaults": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "创作表单默认参数（platform/image_size/explore_count/explore_mode/auto_extract/async_mode/default_states/copy_language）。",
+            "title": "Defaults"
+          },
+          "intelligence": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "智能引擎与 Copilot 配置（mode/base_url/text_model/vision_model/max_tokens/copilot_max_turns/copilot_temperature）。",
+            "title": "Intelligence"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "生图引擎配置（name/model/base_url/api_key_file；不支持通过 UI 写入 api_key）。",
+            "title": "Provider"
+          },
+          "ui": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "外观与画布偏好（theme/canvas_surface/canvas_grid/show_proto_links/show_sheets/show_minimap/auto_fit_on_stage_switch）。",
+            "title": "Ui"
+          },
+          "vision": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "本地视觉抠图引擎配置（mode/rembg_model/offline）。",
+            "title": "Vision"
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "工作区配置（max_upload_mb）。",
+            "title": "Workspace"
+          }
+        },
+        "title": "ConfigUpdateRequest",
+        "type": "object"
+      },
+      "DesignLintRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "DesignLintRequest",
+        "type": "object"
+      },
+      "DesignRecompileStaleRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "async_mode": {
+            "default": false,
+            "description": "为 true 时异步提交重编任务并立即返回。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "dry_run": {
+            "default": false,
+            "description": "为 true 时仅返回受影响页面与重编计划，不触发图像生成。",
+            "title": "Dry Run",
+            "type": "boolean"
+          },
+          "pages": {
+            "description": "可选指定仅重编哪些页面（Page ID 或名称）；为空时重编全部过期主画板。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Pages",
+            "type": "array"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "DesignRecompileStaleRequest",
+        "type": "object"
+      },
+      "DesignResolveCritiquesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboards": {
+            "description": "可选限定仅修复哪些画板 ID；为空时自动聚合项目内全部带未解决 critique 的画板。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Artboards",
+            "type": "array"
+          },
+          "async_mode": {
+            "default": false,
+            "description": "为 true 时异步提交迭代任务并立即返回。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "auto_adopt": {
+            "default": true,
+            "description": "同步执行完成后是否自动采纳新画板为页面主版本。",
+            "title": "Auto Adopt",
+            "type": "boolean"
+          },
+          "dry_run": {
+            "default": false,
+            "description": "为 true 时仅返回待修复画板与批注分组计划，不触发生成。",
+            "title": "Dry Run",
+            "type": "boolean"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "DesignResolveCritiquesRequest",
+        "type": "object"
+      },
+      "DesignStaleNodesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "DesignStaleNodesRequest",
+        "type": "object"
+      },
+      "DetectRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "要预览视觉检测框的源画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "min_area_ratio": {
+            "default": 0.003,
+            "description": "最小元素面积占比。",
+            "exclusiveMaximum": 0.5,
+            "exclusiveMinimum": 0.0005,
+            "title": "Min Area Ratio",
+            "type": "number"
+          },
+          "tolerance": {
+            "default": 24,
+            "description": "背景色容差（4-80）。",
+            "maximum": 80.0,
+            "minimum": 4.0,
+            "title": "Tolerance",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "artboard"
+        ],
+        "title": "DetectRequest",
+        "type": "object"
+      },
+      "EmptyRequest": {
+        "additionalProperties": false,
+        "description": "无参数请求体。",
+        "properties": {},
+        "title": "EmptyRequest",
+        "type": "object"
+      },
+      "ExploreRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "async_mode": {
+            "default": false,
+            "description": "是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切割与页面同步。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "auto_extract": {
+            "default": true,
+            "description": "sheet 模式下是否自动检测并切割为独立方向画板。",
+            "title": "Auto Extract",
+            "type": "boolean"
+          },
+          "canvas_bg": {
+            "default": "#CBD5E1",
+            "description": "sheet 模式下的高对比隔离底色，确保浅色/深色画板都能精准自动切割。",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "title": "Canvas Bg",
+            "type": "string"
+          },
+          "count": {
+            "default": 3,
+            "description": "探索方向数量（1-6），系统自动分配正交视觉差异轴。",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "execute": {
+            "default": true,
+            "description": "是否立即执行生成；设为 false 仅返回编译后的生成计划预览。",
+            "title": "Execute",
+            "type": "boolean"
+          },
+          "hints": {
+            "anyOf": [
+              {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选自定义差异提示列表，长度需等于 count。",
+            "title": "Hints"
+          },
+          "image_size": {
+            "$ref": "#/components/schemas/ImageSize",
+            "default": "4K",
+            "description": "生成分辨率档位：1K、2K 或 4K，默认 4K。"
+          },
+          "mode": {
+            "default": "sheet",
+            "description": "sheet(默认，1 张 4K 画布同时生成多个方向并自动切割，最省成本) 或 individual(逐张精绘)。",
+            "pattern": "^(sheet|individual)$",
+            "title": "Mode",
+            "type": "string"
+          },
+          "parent_artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选父画板 ID；传入时沿该画板裂变更多变体。",
+            "title": "Parent Artboard"
+          },
+          "project": {
+            "description": "所属项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "本次探索的切入点或设计问题；省略时直接从产品 brief 发散。",
+            "title": "Prompt"
+          },
+          "reference_artboards": {
+            "description": "可选多参考图 ID 列表（最多 4 张），用于 Moodboard 风格融合（融合多张探索图或灵感图特征）。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Reference Artboards",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "ExploreRequest",
+        "type": "object"
+      },
+      "ExportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assets": {
+            "description": "要导出的素材 ID 列表；留空则导出该项目全部素材。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Assets",
+            "type": "array"
+          },
+          "cell_size": {
+            "default": 256,
+            "description": "sprite 模式下的单格尺寸(px)。",
+            "maximum": 1024.0,
+            "minimum": 32.0,
+            "title": "Cell Size",
+            "type": "integer"
+          },
+          "columns": {
+            "default": 4,
+            "description": "sprite 模式下的列数。",
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Columns",
+            "type": "integer"
+          },
+          "format": {
+            "default": "bundle",
+            "description": "导出格式：bundle(命名透明PNG+JSON+ZIP) 或 sprite(精灵图集PNG+坐标JSON)。",
+            "pattern": "^(bundle|sprite)$",
+            "title": "Format",
+            "type": "string"
+          },
+          "prefer_transparent": {
+            "default": true,
+            "description": "优先使用已去背的透明版本。",
+            "title": "Prefer Transparent",
+            "type": "boolean"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "ExportRequest",
+        "type": "object"
+      },
+      "ExtractRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "要拆解的源画板 ID（如多画板流程表或素材表）。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "boxes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BoundingBoxInput"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选手动/微调后的边界框列表；省略时自动视觉检测。",
+            "title": "Boxes"
+          },
+          "labels": {
+            "anyOf": [
+              {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选按阅读顺序赋予检测结果的名称列表。",
+            "title": "Labels"
+          },
+          "min_area_ratio": {
+            "default": 0.003,
+            "description": "最小有效元素面积占比，过滤噪点。",
+            "exclusiveMaximum": 0.5,
+            "exclusiveMinimum": 0.0005,
+            "title": "Min Area Ratio",
+            "type": "number"
+          },
+          "remove_bg": {
+            "default": false,
+            "description": "提取后是否执行去背生成透明 PNG。",
+            "title": "Remove Bg",
+            "type": "boolean"
+          },
+          "target": {
+            "default": "auto",
+            "description": "拆解产物类型：auto(按源画板类型自动决定)、artboards(独立页面画板)、assets(独立素材)。",
+            "pattern": "^(auto|artboards|assets)$",
+            "title": "Target",
+            "type": "string"
+          },
+          "tolerance": {
+            "default": 24,
+            "description": "背景色检测容差（4-80），默认 24。",
+            "maximum": 80.0,
+            "minimum": 4.0,
+            "title": "Tolerance",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "artboard"
+        ],
+        "title": "ExtractRequest",
+        "type": "object"
+      },
+      "FeedbackAddRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "目标画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "author": {
+            "default": "designer",
+            "description": "批注人标识。",
+            "minLength": 1,
+            "title": "Author",
+            "type": "string"
+          },
+          "comment": {
+            "description": "批注内容。",
+            "minLength": 1,
+            "title": "Comment",
+            "type": "string"
+          },
+          "x_pct": {
+            "description": "水平位置百分比 (0-100)。",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "X Pct",
+            "type": "number"
+          },
+          "y_pct": {
+            "description": "垂直位置百分比 (0-100)。",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Y Pct",
+            "type": "number"
+          }
+        },
+        "required": [
+          "artboard",
+          "x_pct",
+          "y_pct",
+          "comment"
+        ],
+        "title": "FeedbackAddRequest",
+        "type": "object"
+      },
+      "FeedbackPin": {
+        "additionalProperties": false,
+        "properties": {
+          "comment": {
+            "description": "针对该局部区域的修改反馈或扩展需求。",
+            "minLength": 1,
+            "title": "Comment",
+            "type": "string"
+          },
+          "x_pct": {
+            "description": "批注点水平位置百分比 (0-100)。",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "X Pct",
+            "type": "number"
+          },
+          "y_pct": {
+            "description": "批注点垂直位置百分比 (0-100)。",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Y Pct",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x_pct",
+          "y_pct",
+          "comment"
+        ],
+        "title": "FeedbackPin",
+        "type": "object"
+      },
+      "FlowDeleteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "flow": {
+            "description": "要删除的 UserFlow ID。",
+            "minLength": 1,
+            "title": "Flow",
+            "type": "string"
+          }
+        },
+        "required": [
+          "flow"
+        ],
+        "title": "FlowDeleteRequest",
+        "type": "object"
+      },
+      "FlowListRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "FlowListRequest",
+        "type": "object"
+      },
+      "FlowTransitionInput": {
+        "additionalProperties": false,
+        "properties": {
+          "action_label": {
+            "description": "触发该流转的可见交互控件文案，例如 点击「开始冲煮」。",
+            "minLength": 1,
+            "title": "Action Label",
+            "type": "string"
+          },
+          "condition": {
+            "default": "",
+            "description": "分支守卫条件，例如 logged_in / !logged_in。",
+            "title": "Condition",
+            "type": "string"
+          },
+          "data_payload": {
+            "description": "跨页传递的实体或字段上下文，例如 ['bean_id', 'recipe_id']。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Data Payload",
+            "type": "array"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选既有流转边 ID。",
+            "title": "Id"
+          },
+          "source_page": {
+            "description": "源页面 ID 或精确名称。",
+            "minLength": 1,
+            "title": "Source Page",
+            "type": "string"
+          },
+          "source_state_key": {
+            "default": "default",
+            "description": "源页面状态标识。",
+            "title": "Source State Key",
+            "type": "string"
+          },
+          "target_page": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "目标页面 ID 或精确名称；终止节点可为空。",
+            "title": "Target Page"
+          },
+          "target_state_key": {
+            "default": "default",
+            "description": "目标页面状态标识。",
+            "title": "Target State Key",
+            "type": "string"
+          },
+          "transition_kind": {
+            "$ref": "#/components/schemas/HotspotTransition",
+            "default": "push",
+            "description": "转场类型。"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/HotspotTrigger",
+            "default": "tap",
+            "description": "触发方式。"
+          }
+        },
+        "required": [
+          "source_page",
+          "action_label"
+        ],
+        "title": "FlowTransitionInput",
+        "type": "object"
+      },
+      "FlowUpsertRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "entry_page": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "入口页面 ID 或名称。",
+            "title": "Entry Page"
+          },
+          "flow": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选既有 UserFlow ID；传入则更新，省略则按名称匹配或新建。",
+            "title": "Flow"
+          },
+          "goal": {
+            "default": "",
+            "description": "用户在该流程中要达成的核心目标。",
+            "title": "Goal",
+            "type": "string"
+          },
+          "name": {
+            "description": "业务流程名称，例如 核心冲煮与分享闭环。",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "persona": {
+            "default": "",
+            "description": "目标角色/用户画像。",
+            "title": "Persona",
+            "type": "string"
+          },
+          "priority": {
+            "default": "P0",
+            "description": "切片交付优先级：P0 / P1 / P2。",
+            "pattern": "^(P0|P1|P2)$",
+            "title": "Priority",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "transitions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/FlowTransitionInput"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "该流程的有向交互流转边列表。",
+            "title": "Transitions"
+          }
+        },
+        "required": [
+          "project",
+          "name"
+        ],
+        "title": "FlowUpsertRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HotspotTransition": {
+        "enum": [
+          "push",
+          "modal",
+          "bottom_sheet",
+          "drawer",
+          "dismiss",
+          "fade",
+          "replace",
+          "back"
+        ],
+        "title": "HotspotTransition",
+        "type": "string"
+      },
+      "HotspotTrigger": {
+        "enum": [
+          "tap",
+          "submit",
+          "back",
+          "tab",
+          "swipe"
+        ],
+        "title": "HotspotTrigger",
+        "type": "string"
+      },
+      "ImageSize": {
+        "enum": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "title": "ImageSize",
+        "type": "string"
+      },
+      "IterateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "要迭代或衍生状态的源画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "async_mode": {
+            "default": false,
+            "description": "是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切割与页面同步。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "整体或局部修改要求（与 states / state_specs / pins 任意组合）。",
+            "title": "Change"
+          },
+          "execute": {
+            "default": true,
+            "description": "是否立即执行生成；设为 false 仅返回编译后的生成计划预览。",
+            "title": "Execute",
+            "type": "boolean"
+          },
+          "image_size": {
+            "$ref": "#/components/schemas/ImageSize",
+            "default": "4K",
+            "description": "生成分辨率档位：1K、2K 或 4K，默认 4K。"
+          },
+          "pins": {
+            "description": "Figma 风格画板定位批注列表，系统会自动编译为精确空间位置修改指令。",
+            "items": {
+              "$ref": "#/components/schemas/FeedbackPin"
+            },
+            "title": "Pins",
+            "type": "array"
+          },
+          "state_specs": {
+            "description": "结构化状态指令列表（可由 ai.plan_states 生成），优先级高于简单 states。",
+            "items": {
+              "$ref": "#/components/schemas/StateDirectiveInput"
+            },
+            "title": "State Specs",
+            "type": "array"
+          },
+          "states": {
+            "description": "要衍生的页面状态列表，例如 ['empty', 'error', 'loading', 'dark'] 或自定义状态描述。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "States",
+            "type": "array"
+          }
+        },
+        "required": [
+          "artboard"
+        ],
+        "title": "IterateRequest",
+        "type": "object"
+      },
+      "JobCancelRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job": {
+            "description": "要取消的任务 ID。",
+            "minLength": 1,
+            "title": "Job",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job"
+        ],
+        "title": "JobCancelRequest",
+        "type": "object"
+      },
+      "JobRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job": {
+            "description": "任务 ID。",
+            "minLength": 1,
+            "title": "Job",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job"
+        ],
+        "title": "JobRequest",
+        "type": "object"
+      },
+      "JobRetryRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "include_unknown": {
+            "default": false,
+            "description": "是否显式重试状态为 unknown 的子任务（默认 false 以防重复扣费；核对后可设为 true 强制重试）。",
+            "title": "Include Unknown",
+            "type": "boolean"
+          },
+          "job": {
+            "description": "任务 ID。",
+            "minLength": 1,
+            "title": "Job",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job"
+        ],
+        "title": "JobRetryRequest",
+        "type": "object"
+      },
+      "MattingRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "要执行去背的画板 ID。",
+            "title": "Artboard"
+          },
+          "asset": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "要执行去背的素材 ID。",
+            "title": "Asset"
+          },
+          "feather": {
+            "default": 14,
+            "description": "边缘柔化过渡带宽度，默认 14。",
+            "maximum": 40.0,
+            "minimum": 0.0,
+            "title": "Feather",
+            "type": "integer"
+          },
+          "tolerance": {
+            "default": 26,
+            "description": "边缘去背色差容差，默认 26。",
+            "maximum": 90.0,
+            "minimum": 4.0,
+            "title": "Tolerance",
+            "type": "integer"
+          }
+        },
+        "title": "MattingRequest",
+        "type": "object"
+      },
+      "PageAdoptRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "approve": {
+            "default": false,
+            "description": "是否同时将该页面状态标记为 approved（定稿）。",
+            "title": "Approve",
+            "type": "boolean"
+          },
+          "artboard": {
+            "description": "要采纳为页面主版本的画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选目标 Page ID；省略时自动沿用画板所属 Page 或按名称匹配/创建。",
+            "title": "Page"
+          }
+        },
+        "required": [
+          "artboard"
+        ],
+        "title": "PageAdoptRequest",
+        "type": "object"
+      },
+      "PageBlueprint": {
+        "description": "结构化页面蓝图：在像素生成前锁死表面类型、导航壳、绑定对象与分区交互契约。",
+        "properties": {
+          "active_nav_item": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "当前页在导航壳中处于选中高亮状态的项文案。",
+            "title": "Active Nav Item"
+          },
+          "bound_entities": {
+            "description": "本页呈现或操作的 DomainEntity 名称/ID。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bound Entities",
+            "type": "array"
+          },
+          "forbidden_elements": {
+            "description": "本页严禁出现的元素，例如二级页禁止画底部 TabBar。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Forbidden Elements",
+            "type": "array"
+          },
+          "host_screen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "当为弹层/抽屉时，所依附的宿主页面名称。",
+            "title": "Host Screen"
+          },
+          "shell_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "绑定的 NavigationShell ID；沉浸页或弹层为空。",
+            "title": "Shell Id"
+          },
+          "states": {
+            "description": "分类状态规格（区分必须出图的业务态与设计系统模式覆盖态）。",
+            "items": {
+              "$ref": "#/components/schemas/PageStateRequirement"
+            },
+            "title": "States",
+            "type": "array"
+          },
+          "surface_type": {
+            "default": "screen",
+            "description": "视图表面类型。",
+            "enum": [
+              "screen",
+              "modal",
+              "bottom_sheet",
+              "drawer",
+              "immersive"
+            ],
+            "title": "Surface Type",
+            "type": "string"
+          },
+          "used_blocks": {
+            "description": "本页复用的业务块/组件 DesignBlock 名称或 ID。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Used Blocks",
+            "type": "array"
+          },
+          "zones": {
+            "description": "自上而下的页面分区蓝图。",
+            "items": {
+              "$ref": "#/components/schemas/ScreenZoneSpec"
+            },
+            "title": "Zones",
+            "type": "array"
+          }
+        },
+        "title": "PageBlueprint",
+        "type": "object"
+      },
+      "PageListRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "PageListRequest",
+        "type": "object"
+      },
+      "PageStateRequirement": {
+        "description": "Typed page state requirement separating business-critical artboards from pattern-covered states.",
+        "properties": {
+          "category": {
+            "default": "business",
+            "description": "状态分类：data / business / overlay / theme。",
+            "enum": [
+              "data",
+              "business",
+              "overlay",
+              "theme"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "key": {
+            "description": "状态短键，例如 empty / loading / brewing / paused / completed。",
+            "title": "Key",
+            "type": "string"
+          },
+          "pattern_ref": {
+            "default": "",
+            "description": "当 requires_artboard=false 时引用的设计系统交互模式名称。",
+            "title": "Pattern Ref",
+            "type": "string"
+          },
+          "requires_artboard": {
+            "default": true,
+            "description": "是否必须独立生成状态画板；false 表示由设计系统通用交互模式承载，不阻塞 G4。",
+            "title": "Requires Artboard",
+            "type": "boolean"
+          },
+          "title": {
+            "default": "",
+            "description": "中文状态名称。",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "title": "PageStateRequirement",
+        "type": "object"
+      },
+      "PageUpsertRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "blueprint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PageBlueprint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选结构化页面蓝图（表面类型/弹层宿主/导航壳/分区骨架/分类状态规格）。"
+          },
+          "brief": {
+            "default": "",
+            "description": "页面核心功能、数据与主操作说明。",
+            "title": "Brief",
+            "type": "string"
+          },
+          "extent": {
+            "$ref": "#/components/schemas/ScreenExtent",
+            "default": "viewport",
+            "description": "viewport 或 scroll。"
+          },
+          "key_actions": {
+            "description": "页面核心用户动作列表。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Key Actions",
+            "type": "array"
+          },
+          "module": {
+            "default": "核心模块",
+            "description": "所属信息架构一级模块。",
+            "minLength": 1,
+            "title": "Module",
+            "type": "string"
+          },
+          "name": {
+            "description": "逻辑页面名称，例如 今日概览。",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "navigates_to": {
+            "description": "逻辑跳转目标页名称列表。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Navigates To",
+            "type": "array"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选已有 Page ID；传入则更新，省略则按名称匹配或新建。",
+            "title": "Page"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "required_states": {
+            "description": "该页面要求覆盖的交互状态清单。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Required States",
+            "type": "array"
+          },
+          "role": {
+            "default": "screen",
+            "description": "页面角色：home / feed / detail / form / analytics / modal / profile。",
+            "minLength": 1,
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "name"
+        ],
+        "title": "PageUpsertRequest",
+        "type": "object"
+      },
+      "PlanAssetsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "async_mode": {
+            "default": false,
+            "description": "当 execute_generation=true 时是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切图与去背。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssetCategory"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选限定素材类别。"
+          },
+          "count": {
+            "default": 4,
+            "description": "规划素材数量。",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "execute_generation": {
+            "default": false,
+            "description": "规划完成后是否立即调用 studio.assets 执行生成。",
+            "title": "Execute Generation",
+            "type": "boolean"
+          },
+          "idea": {
+            "default": "",
+            "description": "想生产的素材方向（图标/教学图/插画/徽章等），留空则结合页面自动推荐。",
+            "title": "Idea",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "PlanAssetsRequest",
+        "type": "object"
+      },
+      "PlanExploreRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "async_mode": {
+            "default": false,
+            "description": "当 execute_generation=true 时是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切割与同步。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "count": {
+            "default": 3,
+            "description": "规划的正交视觉方向数量。",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "execute_generation": {
+            "default": false,
+            "description": "规划完成后是否立即调用 studio.explore 执行生成。",
+            "title": "Execute Generation",
+            "type": "boolean"
+          },
+          "idea": {
+            "default": "",
+            "description": "可选探索想法或侧重点；留空则基于项目定位与信息架构自动规划。",
+            "title": "Idea",
+            "type": "string"
+          },
+          "mode": {
+            "default": "sheet",
+            "description": "生成模式：sheet(单张4K合图低成本快速对比) 或 individual(各方向独立出图，物理杜绝跨方向串色与骨架趋同)。",
+            "pattern": "^(sheet|individual)$",
+            "title": "Mode",
+            "type": "string"
+          },
+          "parent_artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选父画板 ID，沿其进行变体裂变规划。",
+            "title": "Parent Artboard"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "PlanExploreRequest",
+        "type": "object"
+      },
+      "PlanIterateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "目标画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "async_mode": {
+            "default": false,
+            "description": "当 execute_generation=true 时是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "execute_generation": {
+            "default": false,
+            "description": "规划完成后是否立即调用 studio.iterate 执行生成。",
+            "title": "Execute Generation",
+            "type": "boolean"
+          },
+          "idea": {
+            "description": "自然语言修改想法，例如：顶部数据太拥挤，把开跑按钮放到底部并补一个空状态。",
+            "minLength": 1,
+            "title": "Idea",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artboard",
+          "idea"
+        ],
+        "title": "PlanIterateRequest",
+        "type": "object"
+      },
+      "PlanProductRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "async_mode": {
+            "default": false,
+            "description": "为 true 且指定 project 或 create_project=true 时后台异步执行并立即返回 job 与 stream_url。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "create_project": {
+            "default": false,
+            "description": "是否直接基于梳理结果创建 Project 入库。",
+            "title": "Create Project",
+            "type": "boolean"
+          },
+          "idea": {
+            "description": "自然语言产品想法、需求描述或草稿文档。",
+            "minLength": 1,
+            "title": "Idea",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选产品/项目名称；省略时由模型从想法中提炼。",
+            "title": "Name"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Platform"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选目标平台偏好；省略时由模型推断。"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选已有项目 ID；传入时将生成的 ProductSpec 挂载更新到该项目。",
+            "title": "Project"
+          }
+        },
+        "required": [
+          "idea"
+        ],
+        "title": "PlanProductRequest",
+        "type": "object"
+      },
+      "PlanPrototypeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "async_mode": {
+            "default": false,
+            "description": "当 execute_generation=true 时是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切割与页面同步。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "count": {
+            "default": 3,
+            "description": "建议本次生成的页面数量（1-6）。",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "execute_generation": {
+            "default": false,
+            "description": "规划完成后是否立即调用 studio.prototype 执行生成。",
+            "title": "Execute Generation",
+            "type": "boolean"
+          },
+          "idea": {
+            "default": "",
+            "description": "自然语言描述想补全的业务流程或页面（留空则自动规划核心闭环）。",
+            "title": "Idea",
+            "type": "string"
+          },
+          "pages": {
+            "description": "可选精确指定要设计的 Page ID 列表；传入时直接按这些页面生成主视觉原型（engine=sitemap），不再调用 LLM 重新规划。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 6,
+            "title": "Pages",
+            "type": "array"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "reference_artboards": {
+            "description": "可选跨页参考画板 ID 列表，规划与生成时自动参考这些页面的信息结构与组件语言。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Reference Artboards",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "PlanPrototypeRequest",
+        "type": "object"
+      },
+      "PlanSiteMapRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "idea": {
+            "default": "",
+            "description": "可选补充或调整站点地图的想法（留空则基于 ProductSpec 与已有页面全量梳理）。",
+            "title": "Idea",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "sync_to_project": {
+            "default": true,
+            "description": "是否将梳理好的 SiteMap 同步到一等 Page 表（project.product_spec.site_map 只是 Page 表的只读投影）。",
+            "title": "Sync To Project",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "PlanSiteMapRequest",
+        "type": "object"
+      },
+      "PlanStatesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "description": "要扩展交互状态的源页面画板 ID。",
+            "minLength": 1,
+            "title": "Artboard",
+            "type": "string"
+          },
+          "async_mode": {
+            "default": false,
+            "description": "当 execute_generation=true 时是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "execute_generation": {
+            "default": false,
+            "description": "规划完成后是否立即调用 studio.iterate 批量生成状态画板。",
+            "title": "Execute Generation",
+            "type": "boolean"
+          },
+          "idea": {
+            "default": "",
+            "description": "可选自然语言状态扩展要求，例如：补齐首次空态、弱网错态与深色模式。",
+            "title": "Idea",
+            "type": "string"
+          },
+          "states": {
+            "description": "可选指定优先规划的状态键名列表。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "States",
+            "type": "array"
+          }
+        },
+        "required": [
+          "artboard"
+        ],
+        "title": "PlanStatesRequest",
+        "type": "object"
+      },
+      "Platform": {
+        "enum": [
+          "mobile",
+          "desktop",
+          "web"
+        ],
+        "title": "Platform",
+        "type": "string"
+      },
+      "ProjectCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "brief": {
+            "description": "产品定位、目标用户与核心价值。",
+            "minLength": 1,
+            "title": "Brief",
+            "type": "string"
+          },
+          "constraints": {
+            "description": "全局设计约束，会自动注入后续所有编译任务。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Constraints",
+            "type": "array"
+          },
+          "name": {
+            "description": "产品或项目名称。",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform",
+            "default": "mobile",
+            "description": "目标端型：mobile、desktop 或 web。"
+          },
+          "product_spec": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选结构化产品定义模型（可由 ai.plan_product 生成）。",
+            "title": "Product Spec"
+          }
+        },
+        "required": [
+          "name",
+          "brief"
+        ],
+        "title": "ProjectCreate",
+        "type": "object"
+      },
+      "ProjectSnapshotRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "ProjectSnapshotRequest",
+        "type": "object"
+      },
+      "ProjectSummaryRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "default": "full",
+            "description": "摘要详细程度：full（默认，完整信息，兼容前端与全部单测）或 index（极简高频轮询索引，<4KB）。",
+            "enum": [
+              "full",
+              "index"
+            ],
+            "title": "Detail",
+            "type": "string"
+          },
+          "include_sheets": {
+            "default": false,
+            "description": "是否在画板清单中包含 4K 合图原稿（默认 false，只返回独立产物，节省 Agent 上下文）。",
+            "title": "Include Sheets",
+            "type": "boolean"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "ProjectSummaryRequest",
+        "type": "object"
+      },
+      "PrototypeExportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "entry_artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选指定导出原型的入口画板 ID。",
+            "title": "Entry Artboard"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "PrototypeExportRequest",
+        "type": "object"
+      },
+      "PrototypeFlowRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "entry_artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选指定演示入口画板 ID。",
+            "title": "Entry Artboard"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "PrototypeFlowRequest",
+        "type": "object"
+      },
+      "PrototypeLinkDeleteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "link": {
+            "description": "原型链接 ID。",
+            "minLength": 1,
+            "title": "Link",
+            "type": "string"
+          }
+        },
+        "required": [
+          "link"
+        ],
+        "title": "PrototypeLinkDeleteRequest",
+        "type": "object"
+      },
+      "PrototypeLinkResolveRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "default": "create_pages",
+            "description": "create_pages: 为热区指向但站点地图不存在的目标补建 Page（随后进入生成计划）；unbind: 移除这些悬空热区。",
+            "pattern": "^(create_pages|unbind)$",
+            "title": "Mode",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "targets": {
+            "description": "可选指定要处理的目标页面名称列表；省略则处理全部未绑定热区目标。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Targets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "PrototypeLinkResolveRequest",
+        "type": "object"
+      },
+      "PrototypeLinkUpsertRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "h_pct": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100.0,
+            "title": "H Pct",
+            "type": "number"
+          },
+          "hotspot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "热区 ID（传已有 ID 则更新）。",
+            "title": "Hotspot Id"
+          },
+          "label": {
+            "description": "热区标签，例如 点击「训练计划」Tab。",
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "source_artboard": {
+            "description": "源页面画板 ID。",
+            "minLength": 1,
+            "title": "Source Artboard",
+            "type": "string"
+          },
+          "target_artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "目标页面画板 ID（可为空，表示指向待生成页面）。",
+            "title": "Target Artboard"
+          },
+          "target_screen_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "目标页面名称。",
+            "title": "Target Screen Name"
+          },
+          "transition": {
+            "$ref": "#/components/schemas/HotspotTransition",
+            "default": "push"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/HotspotTrigger",
+            "default": "tap"
+          },
+          "w_pct": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100.0,
+            "title": "W Pct",
+            "type": "number"
+          },
+          "x_pct": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "X Pct",
+            "type": "number"
+          },
+          "y_pct": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Y Pct",
+            "type": "number"
+          }
+        },
+        "required": [
+          "project",
+          "source_artboard",
+          "label",
+          "x_pct",
+          "y_pct",
+          "w_pct",
+          "h_pct"
+        ],
+        "title": "PrototypeLinkUpsertRequest",
+        "type": "object"
+      },
+      "PrototypeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "async_mode": {
+            "default": false,
+            "description": "是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切割与页面同步。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "auto_extract": {
+            "default": true,
+            "description": "多画板生成完成后，是否自动检测变尺寸画板并拆解为独立页面。",
+            "title": "Auto Extract",
+            "type": "boolean"
+          },
+          "canvas_bg": {
+            "default": "#CBD5E1",
+            "description": "多画板模式下的高对比隔离底色（十六进制），确保浅色与深色页面都能精准自动切割。",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "title": "Canvas Bg",
+            "type": "string"
+          },
+          "execute": {
+            "default": true,
+            "description": "是否立即执行生成；设为 false 仅返回编译后的生成计划预览。",
+            "title": "Execute",
+            "type": "boolean"
+          },
+          "image_size": {
+            "$ref": "#/components/schemas/ImageSize",
+            "default": "4K",
+            "description": "生成分辨率档位：1K、2K 或 4K，默认 4K。"
+          },
+          "mode": {
+            "default": "auto",
+            "description": "生成模式：auto(单页直出/多页合成画板表)、single(逐页单独生成)、sheet(强制一图多画板)。",
+            "pattern": "^(auto|single|sheet)$",
+            "title": "Mode",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "reference_artboards": {
+            "description": "可选跨页参考画板 ID 列表（最多 4 张），用于继承其他页面的导航结构、卡片组件与数据字段。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Reference Artboards",
+            "type": "array"
+          },
+          "screens": {
+            "description": "要生成的页面画板列表。1 个时生成单页或长页；多个时默认合成为多画板流程表。",
+            "items": {
+              "$ref": "#/components/schemas/ScreenSpec"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Screens",
+            "type": "array"
+          },
+          "style_dna": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "指定风格 DNA ID；省略时自动继承项目当前默认 StyleDNA。",
+            "title": "Style Dna"
+          }
+        },
+        "required": [
+          "project",
+          "screens"
+        ],
+        "title": "PrototypeRequest",
+        "type": "object"
+      },
+      "ReviewListRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选按画板过滤。",
+            "title": "Artboard"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "pattern": "^(critique|decision|preference|directive)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选按类型过滤。",
+            "title": "Kind"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选按页面过滤。",
+            "title": "Page"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "pattern": "^(open|resolved|superseded)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选按状态过滤。",
+            "title": "Status"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "ReviewListRequest",
+        "type": "object"
+      },
+      "ReviewRecordRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选关联画板 ID。",
+            "title": "Artboard"
+          },
+          "author": {
+            "default": "human",
+            "description": "反馈来源：human / agent / vlm。",
+            "pattern": "^(human|agent|vlm)$",
+            "title": "Author",
+            "type": "string"
+          },
+          "block": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选关联业务块 DesignBlock ID。",
+            "title": "Block"
+          },
+          "kind": {
+            "default": "critique",
+            "description": "类型：critique(待改问题) / decision(已拍板取舍) / preference(审美偏好) / directive(全局硬规则)。",
+            "pattern": "^(critique|decision|preference|directive)$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选关联逻辑页面 ID 或名称。",
+            "title": "Page"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "rationale": {
+            "default": "",
+            "description": "决策理由、对比依据或期望调整方向。",
+            "title": "Rationale",
+            "type": "string"
+          },
+          "severity": {
+            "default": "medium",
+            "description": "严重度或优先级：high / medium / low。",
+            "pattern": "^(high|medium|low)$",
+            "title": "Severity",
+            "type": "string"
+          },
+          "summary": {
+            "description": "视觉评审意见、问题或明确的设计决策结论。",
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "x_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选画板 X 百分比坐标。",
+            "title": "X Pct"
+          },
+          "y_pct": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选画板 Y 百分比坐标。",
+            "title": "Y Pct"
+          }
+        },
+        "required": [
+          "project",
+          "summary"
+        ],
+        "title": "ReviewRecordRequest",
+        "type": "object"
+      },
+      "ReviewResolveRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选补充解决说明或新决策依据。",
+            "title": "Rationale"
+          },
+          "resolved_by_artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选解决该反馈的新画板 ID。",
+            "title": "Resolved By Artboard"
+          },
+          "review": {
+            "description": "要更新状态的 DesignReview ID。",
+            "minLength": 1,
+            "title": "Review",
+            "type": "string"
+          },
+          "status": {
+            "default": "resolved",
+            "description": "目标状态：resolved / superseded / open。",
+            "pattern": "^(open|resolved|superseded)$",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "review"
+        ],
+        "title": "ReviewResolveRequest",
+        "type": "object"
+      },
+      "ReviewVerifyImplementationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "goal": {
+            "default": "",
+            "description": "可选额外验收关注点（如间距、配色、排版、按钮状态）。",
+            "title": "Goal",
+            "type": "string"
+          },
+          "image_path": {
+            "description": "本地前端实现截屏文件路径（PNG/JPEG/WebP）。",
+            "minLength": 1,
+            "title": "Image Path",
+            "type": "string"
+          },
+          "page": {
+            "description": "目标逻辑页面 ID 或名称（需已有主画板）。",
+            "minLength": 1,
+            "title": "Page",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "record_critiques": {
+            "default": true,
+            "description": "是否将检出的视觉偏差自动落库为 DesignReview(kind='critique', author='vlm')。",
+            "title": "Record Critiques",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project",
+          "page",
+          "image_path"
+        ],
+        "title": "ReviewVerifyImplementationRequest",
+        "type": "object"
+      },
+      "ScreenExtent": {
+        "enum": [
+          "viewport",
+          "scroll"
+        ],
+        "title": "ScreenExtent",
+        "type": "string"
+      },
+      "ScreenSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "active_nav_item": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "当前页在全局导航栏中应高亮选中的项。",
+            "title": "Active Nav Item"
+          },
+          "brief": {
+            "description": "该画板的核心功能、内容模块与关键交互。",
+            "minLength": 1,
+            "title": "Brief",
+            "type": "string"
+          },
+          "extent": {
+            "$ref": "#/components/schemas/ScreenExtent",
+            "default": "viewport",
+            "description": "画板高度模式：viewport 为标准一屏，scroll 为可向下滑动的长画板。"
+          },
+          "forbidden_elements": {
+            "description": "本页严禁出现的元素（如沉浸页禁止画底部 TabBar）。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Forbidden Elements",
+            "type": "array"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "maximum": 8192.0,
+                "minimum": 200.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选逻辑高度(px)，省略时按平台与高度模式默认。",
+            "title": "Height"
+          },
+          "key_actions": {
+            "description": "本页必须清晰渲染的可交互入口/按钮文案。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Key Actions",
+            "type": "array"
+          },
+          "name": {
+            "description": "画板名称，例如 首页、信息流、详情页。",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "navigates_to": {
+            "description": "本页可跳转的目标页面名称列表。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Navigates To",
+            "type": "array"
+          },
+          "role": {
+            "default": "screen",
+            "description": "页面语义角色：home / feed / detail / form / analytics / modal / immersive。",
+            "title": "Role",
+            "type": "string"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "maximum": 4096.0,
+                "minimum": 200.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "可选逻辑宽度(px)，省略时按平台默认。",
+            "title": "Width"
+          }
+        },
+        "required": [
+          "name",
+          "brief"
+        ],
+        "title": "ScreenSpec",
+        "type": "object"
+      },
+      "ScreenZoneSpec": {
+        "properties": {
+          "content_copy": {
+            "description": "该分区需渲染的真实业务文案或样例数据。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Content Copy",
+            "type": "array"
+          },
+          "layout": {
+            "default": "",
+            "description": "分区排版骨架，例如 2列指标卡 / 纵向列表。",
+            "title": "Layout",
+            "type": "string"
+          },
+          "triggers": {
+            "description": "该分区必须渲染的可点击交互入口。",
+            "items": {
+              "type": "string"
+            },
+            "title": "Triggers",
+            "type": "array"
+          },
+          "zone": {
+            "description": "分区名称：top_bar / hero / filters / main_content / bottom_cta / bottom_nav / overlay。",
+            "title": "Zone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "zone"
+        ],
+        "title": "ScreenZoneSpec",
+        "type": "object"
+      },
+      "SnapshotCreateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "description": "里程碑快照标签，例如 v1.0 / 评审前基线。",
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "description": "可选版本说明。",
+            "title": "Note",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "label"
+        ],
+        "title": "SnapshotCreateRequest",
+        "type": "object"
+      },
+      "SnapshotDiffRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "base_snapshot": {
+            "description": "基线快照 ID（snap_xxx）。",
+            "minLength": 1,
+            "title": "Base Snapshot",
+            "type": "string"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "target_snapshot": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "目标快照 ID；省略时自动与当前实时项目状态对比。",
+            "title": "Target Snapshot"
+          }
+        },
+        "required": [
+          "project",
+          "base_snapshot"
+        ],
+        "title": "SnapshotDiffRequest",
+        "type": "object"
+      },
+      "SnapshotListRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "SnapshotListRequest",
+        "type": "object"
+      },
+      "SnapshotRestoreRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "snapshot": {
+            "description": "要回滚恢复的目标快照 ID（snap_xxx）。",
+            "minLength": 1,
+            "title": "Snapshot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "snapshot"
+        ],
+        "title": "SnapshotRestoreRequest",
+        "type": "object"
+      },
+      "StateDirectiveInput": {
+        "additionalProperties": false,
+        "properties": {
+          "prompt_directive": {
+            "description": "该状态的具体视觉与交互转换指令。",
+            "minLength": 1,
+            "title": "Prompt Directive",
+            "type": "string"
+          },
+          "state_key": {
+            "description": "状态短标识，例如 empty / loading / error / dark / completed。",
+            "minLength": 1,
+            "title": "State Key",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "description": "中文状态标题。",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state_key",
+          "prompt_directive"
+        ],
+        "title": "StateDirectiveInput",
+        "type": "object"
+      },
+      "StudioLayoutRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "stage": {
+            "default": "all",
+            "description": "要自动整理画布布局的分区，默认全部整理。",
+            "pattern": "^(all|explore|prototype|system|assets)$",
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "StudioLayoutRequest",
+        "type": "object"
+      },
+      "SystemBoardRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "artboard": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "作为设计系统来源的画板 ID；省略时使用当前默认 StyleDNA 锚点图。",
+            "title": "Artboard"
+          },
+          "async_mode": {
+            "default": false,
+            "description": "是否异步后台执行生成；设为 true 时立即返回 job 与 stream_url，后台自动完成切割与页面同步。",
+            "title": "Async Mode",
+            "type": "boolean"
+          },
+          "auto_extract_components": {
+            "default": false,
+            "description": "是否同时自动切分设计系统板中的独立组件元素。",
+            "title": "Auto Extract Components",
+            "type": "boolean"
+          },
+          "execute": {
+            "default": true,
+            "description": "是否立即执行生成；设为 false 仅返回编译后的生成计划预览。",
+            "title": "Execute",
+            "type": "boolean"
+          },
+          "image_size": {
+            "$ref": "#/components/schemas/ImageSize",
+            "default": "4K",
+            "description": "生成分辨率档位：1K、2K 或 4K，默认 4K。"
+          },
+          "project": {
+            "description": "项目 ID。",
+            "minLength": 1,
+            "title": "Project",
+            "type": "string"
+          },
+          "reference_artboards": {
+            "description": "可选多页参考画板 ID 列表（最多 4 张），用于从多个代表页面聚合提炼完整设计系统组件。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Reference Artboards",
+            "type": "array"
+          },
+          "sections": {
+            "description": "设计系统板包含的模块。",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Sections",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "SystemBoardRequest",
+        "type": "object"
+      },
+      "UploadResponse": {
+        "description": "Typed response contract for POST /api/upload (imported Artboard).",
+        "properties": {
+          "aspect_ratio": {
+            "title": "Aspect Ratio",
+            "type": "string"
+          },
+          "canvas_bg": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canvas Bg"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "image_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Path"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "page_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Id"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "semantic": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semantic"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "style_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Style Id"
+          },
+          "width": {
+            "title": "Width",
+            "type": "integer"
+          },
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "project_id",
+          "kind",
+          "name",
+          "status",
+          "width",
+          "height",
+          "aspect_ratio",
+          "prompt",
+          "x",
+          "y",
+          "created_at"
+        ],
+        "title": "UploadResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "FlowDraft Studio",
+    "version": "5.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/agent.chat": {
+      "post": {
+        "description": "Design Copilot 自主设计助手：在持久化会话中按需拉取上下文/画板图片，多步编排工具完成设计任务。",
+        "operationId": "agent.chat",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Design Copilot 自主设计助手：在持久化会话中按需拉取上下文/画板图片，多步编排工具完成设计任务。",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent.session_create": {
+      "post": {
+        "description": "创建持久化 Design Copilot 设计会话（绑定项目，完整保留多轮工具轨迹与设计决策）。",
+        "operationId": "agent.session_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AgentSessionCreateRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "创建持久化 Design Copilot 设计会话（绑定项目，完整保留多轮工具轨迹与设计决策）。",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent.session_delete": {
+      "post": {
+        "description": "删除指定 Design Copilot 会话及其历史记录。",
+        "operationId": "agent.session_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentSessionDeleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "删除指定 Design Copilot 会话及其历史记录。",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent.session_get": {
+      "post": {
+        "description": "读取指定 Design Copilot 会话及其完整历史消息与工具回执。",
+        "operationId": "agent.session_get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentSessionGetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "读取指定 Design Copilot 会话及其完整历史消息与工具回执。",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent.session_list": {
+      "post": {
+        "description": "列出项目或全局的 Design Copilot 会话列表。",
+        "operationId": "agent.session_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AgentSessionListRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "列出项目或全局的 Design Copilot 会话列表。",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/agent.stream": {
+      "post": {
+        "operationId": "post_agent_stream_api_agent_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Design Copilot 流式 SSE 对话",
+        "tags": [
+          "agent"
+        ]
+      }
+    },
+    "/api/ai.analyze_artboard": {
+      "post": {
+        "description": "VLM 视觉语义解析：识别画板 UI 组件、可点击热区边界框、跳转目标、UX 评审与缺失页面，自动同步原型跳转图。",
+        "operationId": "ai.analyze_artboard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeArtboardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "VLM 视觉语义解析：识别画板 UI 组件、可点击热区边界框、跳转目标、UX 评审与缺失页面，自动同步原型跳转图。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.analyze_style": {
+      "post": {
+        "description": "VLM 设计系统提炼：从风格锚点画板提取完整结构化 DesignTokens（色板角色/字阶/间距圆角/Do-Don't）。",
+        "operationId": "ai.analyze_style",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeStyleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "VLM 设计系统提炼：从风格锚点画板提取完整结构化 DesignTokens（色板角色/字阶/间距圆角/Do-Don't）。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.audit_flow": {
+      "post": {
+        "description": "VLM 跨页一致性与流程审计：同时对比 2–6 张关联页面，检出视觉漂移、导航不一致与跨页数据断层。",
+        "operationId": "ai.audit_flow",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditFlowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "VLM 跨页一致性与流程审计：同时对比 2–6 张关联页面，检出视觉漂移、导航不一致与跨页数据断层。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.plan_assets": {
+      "post": {
+        "description": "AI 素材总监：结合项目风格与页面场景规划配套图标/教学图/插画清单，可选一键生成去背。",
+        "operationId": "ai.plan_assets",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanAssetsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "AI 素材总监：结合项目风格与页面场景规划配套图标/教学图/插画清单，可选一键生成去背。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.plan_explore": {
+      "post": {
+        "description": "AI 创意总监：基于项目定位定制多条正交视觉方向与 Prompt 指导，可选一键生成 4K 探索板。",
+        "operationId": "ai.plan_explore",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanExploreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "AI 创意总监：基于项目定位定制多条正交视觉方向与 Prompt 指导，可选一键生成 4K 探索板。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.plan_iterate": {
+      "post": {
+        "description": "AI 视觉评审与批注规划：把自然语言修改意见转化为精准空间定位批注 (pins) 与状态衍生计划。",
+        "operationId": "ai.plan_iterate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanIterateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "AI 视觉评审与批注规划：把自然语言修改意见转化为精准空间定位批注 (pins) 与状态衍生计划。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.plan_product": {
+      "post": {
+        "description": "AI 产品架构师：将一句自然语言想法编译为结构化 ProductSpec（模块/旅程/约束），可选一键立项。",
+        "operationId": "ai.plan_product",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanProductRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "AI 产品架构师：将一句自然语言想法编译为结构化 ProductSpec（模块/旅程/约束），可选一键立项。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.plan_prototype": {
+      "post": {
+        "description": "AI 产品设计师：按指定 page ID 精确生成（pages 参数，engine=sitemap），或结合产品架构/已有页面/缺失页建议规划下一批变尺寸原型页面，可选一键生成。",
+        "operationId": "ai.plan_prototype",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanPrototypeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "AI 产品设计师：按指定 page ID 精确生成（pages 参数，engine=sitemap），或结合产品架构/已有页面/缺失页建议规划下一批变尺寸原型页面，可选一键生成。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.plan_sitemap": {
+      "post": {
+        "description": "AI 信息架构师：基于产品定位与已有页面梳理完整站点地图 (SiteMap)，同步到一等 Page 表（不写入 product_spec，探索画板不会成为产品页面）。",
+        "operationId": "ai.plan_sitemap",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanSiteMapRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "AI 信息架构师：基于产品定位与已有页面梳理完整站点地图 (SiteMap)，同步到一等 Page 表（不写入 product_spec，探索画板不会成为产品页面）。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/ai.plan_states": {
+      "post": {
+        "description": "AI 交互设计师：基于产品定义、StyleDNA 与页面截图，量身规划该页面的空态/加载/错态/深色/完成等交互状态，可选一键生成。",
+        "operationId": "ai.plan_states",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanStatesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "AI 交互设计师：基于产品定义、StyleDNA 与页面截图，量身规划该页面的空态/加载/错态/深色/完成等交互状态，可选一键生成。",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/artboard.batch": {
+      "post": {
+        "description": "批量画板治理：对多选画板一键批量 VLM 解析热区、批量归档、批量钉选或恢复候选。",
+        "operationId": "artboard.batch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchArtboardActionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "批量画板治理：对多选画板一键批量 VLM 解析热区、批量归档、批量钉选或恢复候选。",
+        "tags": [
+          "artboard"
+        ]
+      }
+    },
+    "/api/artboard.import": {
+      "post": {
+        "description": "从本地路径或公网 URL 导入参考图到项目画布。",
+        "operationId": "artboard.import",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtboardImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "从本地路径或公网 URL 导入参考图到项目画布。",
+        "tags": [
+          "artboard"
+        ]
+      }
+    },
+    "/api/artboard.update": {
+      "post": {
+        "description": "更新画板名称、采用状态(pinned/archived)或无限画布坐标。",
+        "operationId": "artboard.update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtboardUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "更新画板名称、采用状态(pinned/archived)或无限画布坐标。",
+        "tags": [
+          "artboard"
+        ]
+      }
+    },
+    "/api/block.delete": {
+      "post": {
+        "description": "删除指定业务块/组件契约 (DesignBlock)。",
+        "operationId": "block.delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockDeleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "删除指定业务块/组件契约 (DesignBlock)。",
+        "tags": [
+          "block"
+        ]
+      }
+    },
+    "/api/block.list": {
+      "post": {
+        "description": "列出项目全部业务块与组件契约 (DesignBlock)。",
+        "operationId": "block.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "列出项目全部业务块与组件契约 (DesignBlock)。",
+        "tags": [
+          "block"
+        ]
+      }
+    },
+    "/api/block.upsert": {
+      "post": {
+        "description": "新增或更新一等业务块/组件契约 (DesignBlock)，绑定领域实体、槽位/变体与视觉真源画板，编译引用页时自动挂载为 COMPONENT_PATTERN。",
+        "operationId": "block.upsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlockUpsertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "新增或更新一等业务块/组件契约 (DesignBlock)，绑定领域实体、槽位/变体与视觉真源画板，编译引用页时自动挂载为 COMPONENT_PATTERN。",
+        "tags": [
+          "block"
+        ]
+      }
+    },
+    "/api/catalog": {
+      "get": {
+        "operationId": "get_catalog_api_catalog_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "返回服务版本、模型配置与操作目录",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/api/config.get": {
+      "post": {
+        "description": "读取当前生效配置（ENV > config.toml > 默认值）、环境变量覆盖清单、脱敏凭据状态与路径信息。",
+        "operationId": "config.get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EmptyRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "读取当前生效配置（ENV > config.toml > 默认值）、环境变量覆盖清单、脱敏凭据状态与路径信息。",
+        "tags": [
+          "config"
+        ]
+      }
+    },
+    "/api/config.reset": {
+      "post": {
+        "description": "恢复指定配置段或全部配置段为内置默认值（保留 provider.api_key 与未知段）。",
+        "operationId": "config.reset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ConfigResetRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "恢复指定配置段或全部配置段为内置默认值（保留 provider.api_key 与未知段）。",
+        "tags": [
+          "config"
+        ]
+      }
+    },
+    "/api/config.test": {
+      "post": {
+        "description": "探测生图引擎与智能引擎网关连通性与延迟。",
+        "operationId": "config.test",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ConfigTestRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "探测生图引擎与智能引擎网关连通性与延迟。",
+        "tags": [
+          "config"
+        ]
+      }
+    },
+    "/api/config.update": {
+      "post": {
+        "description": "局部更新 ~/.flowdraft/config.toml 并即时生效（保留未知段与 provider.api_key）。",
+        "operationId": "config.update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ConfigUpdateRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "局部更新 ~/.flowdraft/config.toml 并即时生效（保留未知段与 provider.api_key）。",
+        "tags": [
+          "config"
+        ]
+      }
+    },
+    "/api/design.lint": {
+      "post": {
+        "description": "零像素成本静态设计校验 (DesignLinter)：检查领域术语违规、导航壳目标缺失、流程分支缺守卫、不可达节点与页面动作未声明。",
+        "operationId": "design.lint",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignLintRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "零像素成本静态设计校验 (DesignLinter)：检查领域术语违规、导航壳目标缺失、流程分支缺守卫、不可达节点与页面动作未声明。",
+        "tags": [
+          "design"
+        ]
+      }
+    },
+    "/api/design.recompile_stale": {
+      "post": {
+        "description": "增量重编过期画板：仅针对受上游变更影响的过期主画板执行精准迭代与主版本同步（支持 dry_run 与 async_mode）。",
+        "operationId": "design.recompile_stale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignRecompileStaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "增量重编过期画板：仅针对受上游变更影响的过期主画板执行精准迭代与主版本同步（支持 dry_run 与 async_mode）。",
+        "tags": [
+          "design"
+        ]
+      }
+    },
+    "/api/design.resolve_critiques": {
+      "post": {
+        "description": "宏工作流 · 批注批量自愈：按画板聚合项目内所有未解决视觉批评(DesignReview critique)，批量迭代新版、采纳主版本并自动关闭已修复批注。",
+        "operationId": "design.resolve_critiques",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignResolveCritiquesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "宏工作流 · 批注批量自愈：按画板聚合项目内所有未解决视觉批评(DesignReview critique)，批量迭代新版、采纳主版本并自动关闭已修复批注。",
+        "tags": [
+          "design"
+        ]
+      }
+    },
+    "/api/design.stale_nodes": {
+      "post": {
+        "description": "依赖影响图谱检查：对比每个主画板的 compile_fingerprint 与最新 StyleDNA/PageBlueprint/DesignBlock/DesignReview，精确列出过期画板与变更原因。",
+        "operationId": "design.stale_nodes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignStaleNodesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "依赖影响图谱检查：对比每个主画板的 compile_fingerprint 与最新 StyleDNA/PageBlueprint/DesignBlock/DesignReview，精确列出过期画板与变更原因。",
+        "tags": [
+          "design"
+        ]
+      }
+    },
+    "/api/flow.delete": {
+      "post": {
+        "description": "删除指定业务流程 (UserFlow)。",
+        "operationId": "flow.delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlowDeleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "删除指定业务流程 (UserFlow)。",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/flow.list": {
+      "post": {
+        "description": "列出项目全部一等业务流程 (UserFlow) 及其有向流转边。",
+        "operationId": "flow.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlowListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "列出项目全部一等业务流程 (UserFlow) 及其有向流转边。",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/flow.upsert": {
+      "post": {
+        "description": "新增或更新一等业务交互流程 (UserFlow) 及其有向流转边（支持分支条件、数据传递与转场契约）。",
+        "operationId": "flow.upsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlowUpsertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "新增或更新一等业务交互流程 (UserFlow) 及其有向流转边（支持分支条件、数据传递与转场契约）。",
+        "tags": [
+          "flow"
+        ]
+      }
+    },
+    "/api/job.cancel": {
+      "post": {
+        "description": "取消进行中的异步生成任务，将尚未完成的子任务标记为 cancelled。",
+        "operationId": "job.cancel",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobCancelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "取消进行中的异步生成任务，将尚未完成的子任务标记为 cancelled。",
+        "tags": [
+          "job"
+        ]
+      }
+    },
+    "/api/job.get": {
+      "post": {
+        "description": "查看异步生成任务详情与编译后的 Prompt。",
+        "operationId": "job.get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "查看异步生成任务详情与编译后的 Prompt。",
+        "tags": [
+          "job"
+        ]
+      }
+    },
+    "/api/job.poll": {
+      "post": {
+        "description": "轮询更新未完成的异步图像模型任务。",
+        "operationId": "job.poll",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "轮询更新未完成的异步图像模型任务。",
+        "tags": [
+          "job"
+        ]
+      }
+    },
+    "/api/job.retry": {
+      "post": {
+        "description": "重试失败的子任务（传入 include_unknown=true 可显式重试状态未知的子任务）。",
+        "operationId": "job.retry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobRetryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "重试失败的子任务（传入 include_unknown=true 可显式重试状态未知的子任务）。",
+        "tags": [
+          "job"
+        ]
+      }
+    },
+    "/api/jobs/{job_id}/stream": {
+      "get": {
+        "operationId": "stream_job_events_api_jobs__job_id__stream_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "订阅异步生成任务的实时 SSE 进度流",
+        "tags": [
+          "job"
+        ]
+      }
+    },
+    "/api/page.adopt": {
+      "post": {
+        "description": "将指定画板采纳为逻辑页面 (Page) 的当前主版本，自动重绑所有指向该页面的原型跳转热区，可选标记 approved 定稿。",
+        "operationId": "page.adopt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageAdoptRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "将指定画板采纳为逻辑页面 (Page) 的当前主版本，自动重绑所有指向该页面的原型跳转热区，可选标记 approved 定稿。",
+        "tags": [
+          "page"
+        ]
+      }
+    },
+    "/api/page.list": {
+      "post": {
+        "description": "列出项目全部逻辑页面 (Page) 及其主画板与生命周期状态。",
+        "operationId": "page.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "列出项目全部逻辑页面 (Page) 及其主画板与生命周期状态。",
+        "tags": [
+          "page"
+        ]
+      }
+    },
+    "/api/page.upsert": {
+      "post": {
+        "description": "新增或更新一等逻辑页面节点 (Page / SiteMap)，定义模块、高度模式、核心动作与必覆盖状态。",
+        "operationId": "page.upsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageUpsertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "新增或更新一等逻辑页面节点 (Page / SiteMap)，定义模块、高度模式、核心动作与必覆盖状态。",
+        "tags": [
+          "page"
+        ]
+      }
+    },
+    "/api/project.create": {
+      "post": {
+        "description": "创建产品设计项目，保存产品定位、端型、全局约束与可选结构化 ProductSpec。",
+        "operationId": "project.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "创建产品设计项目，保存产品定位、端型、全局约束与可选结构化 ProductSpec。",
+        "tags": [
+          "project"
+        ]
+      }
+    },
+    "/api/project.list": {
+      "post": {
+        "description": "列出所有设计项目。",
+        "operationId": "project.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EmptyRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "列出所有设计项目。",
+        "tags": [
+          "project"
+        ]
+      }
+    },
+    "/api/project.snapshot": {
+      "post": {
+        "description": "读取项目完整画布快照（供 Web 画布渲染；Agent 请优先用 project.summary 节省上下文）。",
+        "operationId": "project.snapshot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectSnapshotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "读取项目完整画布快照（供 Web 画布渲染；Agent 请优先用 project.summary 节省上下文）。",
+        "tags": [
+          "project"
+        ]
+      }
+    },
+    "/api/project.summary": {
+      "post": {
+        "description": "项目总览与 Readiness 门禁（G1 架构/G2 风格/G3 原型闭环/G4 状态/G5 交付）：返回产品定义、StyleDNA、页面覆盖率、精简画板表、热区闭环、交付记录，以及带可执行 payload 的下一步动作。",
+        "operationId": "project.summary",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectSummaryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "项目总览与 Readiness 门禁（G1 架构/G2 风格/G3 原型闭环/G4 状态/G5 交付）：返回产品定义、StyleDNA、页面覆盖率、精简画板表、热区闭环、交付记录，以及带可执行 payload 的下一步动作。",
+        "tags": [
+          "project"
+        ]
+      }
+    },
+    "/api/prototype.export": {
+      "post": {
+        "description": "一键导出离线可点击原型 HTML、CSS Design Tokens 与完整研发交付规范 JSON。",
+        "operationId": "prototype.export",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrototypeExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "一键导出离线可点击原型 HTML、CSS Design Tokens 与完整研发交付规范 JSON。",
+        "tags": [
+          "prototype"
+        ]
+      }
+    },
+    "/api/prototype.flow": {
+      "post": {
+        "description": "获取项目可交互原型演示图：仅包含各 Page 的主版本画板、其衍生状态与跳转可达页面（不含迭代候选、探索图与归档画板），附入口画板、跳转连线与待补全目标。",
+        "operationId": "prototype.flow",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrototypeFlowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "获取项目可交互原型演示图：仅包含各 Page 的主版本画板、其衍生状态与跳转可达页面（不含迭代候选、探索图与归档画板），附入口画板、跳转连线与待补全目标。",
+        "tags": [
+          "prototype"
+        ]
+      }
+    },
+    "/api/prototype.link_delete": {
+      "post": {
+        "description": "删除指定的原型跳转热区链接。",
+        "operationId": "prototype.link_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrototypeLinkDeleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "删除指定的原型跳转热区链接。",
+        "tags": [
+          "prototype"
+        ]
+      }
+    },
+    "/api/prototype.link_resolve": {
+      "post": {
+        "description": "处理指向不存在页面的悬空热区：mode=create_pages 时为缺失目标补建 planned Page（进入生成计划并自动绑定），mode=unbind 时移除无效热区。",
+        "operationId": "prototype.link_resolve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrototypeLinkResolveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "处理指向不存在页面的悬空热区：mode=create_pages 时为缺失目标补建 planned Page（进入生成计划并自动绑定），mode=unbind 时移除无效热区。",
+        "tags": [
+          "prototype"
+        ]
+      }
+    },
+    "/api/prototype.link_upsert": {
+      "post": {
+        "description": "新增或更新画板上的可点击交互热区与目标页面跳转关系。",
+        "operationId": "prototype.link_upsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrototypeLinkUpsertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "新增或更新画板上的可点击交互热区与目标页面跳转关系。",
+        "tags": [
+          "prototype"
+        ]
+      }
+    },
+    "/api/review.list": {
+      "post": {
+        "description": "列出项目的视觉评审反馈与设计决策记忆 (DesignReview)。",
+        "operationId": "review.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "列出项目的视觉评审反馈与设计决策记忆 (DesignReview)。",
+        "tags": [
+          "review"
+        ]
+      }
+    },
+    "/api/review.record": {
+      "post": {
+        "description": "记录视觉评审反馈、取舍决策、审美偏好或全局硬规则 (DesignReview)，跨轮自动注入上下文与迭代记忆。",
+        "operationId": "review.record",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRecordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "记录视觉评审反馈、取舍决策、审美偏好或全局硬规则 (DesignReview)，跨轮自动注入上下文与迭代记忆。",
+        "tags": [
+          "review"
+        ]
+      }
+    },
+    "/api/review.resolve": {
+      "post": {
+        "description": "将指定视觉评审或决策标记为 resolved / superseded，可选绑定解决该问题的新画板 ID。",
+        "operationId": "review.resolve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewResolveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "将指定视觉评审或决策标记为 resolved / superseded，可选绑定解决该问题的新画板 ID。",
+        "tags": [
+          "review"
+        ]
+      }
+    },
+    "/api/review.verify_implementation": {
+      "post": {
+        "description": "反向视觉还原度验收：用 VLM 对比真实前端实现截屏与 Page 主画板真源，输出还原度评分与偏差单，并可自动落库为 DesignReview。",
+        "operationId": "review.verify_implementation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewVerifyImplementationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "反向视觉还原度验收：用 VLM 对比真实前端实现截屏与 Page 主画板真源，输出还原度评分与偏差单，并可自动落库为 DesignReview。",
+        "tags": [
+          "review"
+        ]
+      }
+    },
+    "/api/snapshot.create": {
+      "post": {
+        "description": "冻结当前项目级不可变版本快照 (DesignSnapshot)，记录 StyleDNA、Pages、主视觉版本、UserFlows 与 DesignBlocks。",
+        "operationId": "snapshot.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "冻结当前项目级不可变版本快照 (DesignSnapshot)，记录 StyleDNA、Pages、主视觉版本、UserFlows 与 DesignBlocks。",
+        "tags": [
+          "snapshot"
+        ]
+      }
+    },
+    "/api/snapshot.diff": {
+      "post": {
+        "description": "双快照或快照 vs 当前工作区结构+视觉 Diff，生成面向研发与 Coding Agent 的 handoff-diff.md。",
+        "operationId": "snapshot.diff",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotDiffRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "双快照或快照 vs 当前工作区结构+视觉 Diff，生成面向研发与 Coding Agent 的 handoff-diff.md。",
+        "tags": [
+          "snapshot"
+        ]
+      }
+    },
+    "/api/snapshot.list": {
+      "post": {
+        "description": "列出项目的全部里程碑快照 (DesignSnapshot)。",
+        "operationId": "snapshot.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "列出项目的全部里程碑快照 (DesignSnapshot)。",
+        "tags": [
+          "snapshot"
+        ]
+      }
+    },
+    "/api/snapshot.restore": {
+      "post": {
+        "description": "一键安全回滚到指定项目级快照的 StyleDNA、页面规格与主视觉版本指针。",
+        "operationId": "snapshot.restore",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotRestoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "一键安全回滚到指定项目级快照的 StyleDNA、页面规格与主视觉版本指针。",
+        "tags": [
+          "snapshot"
+        ]
+      }
+    },
+    "/api/studio.accept_style": {
+      "post": {
+        "description": "将指定逻辑页面的当前主版本确认为符合 active StyleDNA（用于人工确认既有页面已是期望风格、免于重绘），消除其 G2 风格漂移。",
+        "operationId": "studio.accept_style",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptStyleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "将指定逻辑页面的当前主版本确认为符合 active StyleDNA（用于人工确认既有页面已是期望风格、免于重绘），消除其 G2 风格漂移。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.anchor": {
+      "post": {
+        "description": "将选中画板锚定为项目 Style DNA，自动提取调色板，可选同步 VLM 提炼 DesignTokens。",
+        "operationId": "studio.anchor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnchorStyleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "将选中画板锚定为项目 Style DNA，自动提取调色板，可选同步 VLM 提炼 DesignTokens。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.assets": {
+      "post": {
+        "description": "在纯色隔离画布上批量生成同风格图标/小组件/插画/教学图，并自动分割+去背为透明 PNG。",
+        "operationId": "studio.assets",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetSheetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "在纯色隔离画布上批量生成同风格图标/小组件/插画/教学图，并自动分割+去背为透明 PNG。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.batch_transform": {
+      "post": {
+        "description": "跨页批量统一变换：对 1–4 张画板同时执行同一全局修改或统一衍生状态（默认 4K 合图批处理锁死跨页一致）。",
+        "operationId": "studio.batch_transform",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchTransformRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "跨页批量统一变换：对 1–4 张画板同时执行同一全局修改或统一衍生状态（默认 4K 合图批处理锁死跨页一致）。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.detect": {
+      "post": {
+        "description": "预览画板中自动检测到的变尺寸画板或素材边界框（不写库）。",
+        "operationId": "studio.detect",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "预览画板中自动检测到的变尺寸画板或素材边界框（不写库）。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.explore": {
+      "post": {
+        "description": "产品视觉方向发散：自动分配正交视觉维度生成多套方案，或沿指定画板继续裂变。",
+        "operationId": "studio.explore",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExploreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "产品视觉方向发散：自动分配正交视觉维度生成多套方案，或沿指定画板继续裂变。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.export": {
+      "post": {
+        "description": "将项目素材一键导出为命名透明 PNG ZIP 包或 Sprite 精灵图集 + JSON 坐标清单。",
+        "operationId": "studio.export",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "将项目素材一键导出为命名透明 PNG ZIP 包或 Sprite 精灵图集 + JSON 坐标清单。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.extract": {
+      "post": {
+        "description": "对任意多画板图或素材表执行视觉检测（支持变尺寸与手动框微调）并拆解入库。",
+        "operationId": "studio.extract",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExtractRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "对任意多画板图或素材表执行视觉检测（支持变尺寸与手动框微调）并拆解入库。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.feedback": {
+      "post": {
+        "description": "在指定画板的 (x_pct, y_pct) 位置添加定位批注，供后续针对性生成下一版本。",
+        "operationId": "studio.feedback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackAddRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "在指定画板的 (x_pct, y_pct) 位置添加定位批注，供后续针对性生成下一版本。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.iterate": {
+      "post": {
+        "description": "基于现有画板执行局部修改、Figma 式定位批注迭代，或衍生空态/错态/加载态/深色模式等状态。",
+        "operationId": "studio.iterate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IterateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "基于现有画板执行局部修改、Figma 式定位批注迭代，或衍生空态/错态/加载态/深色模式等状态。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.layout": {
+      "post": {
+        "description": "一键按专业设计阶段与父子状态关系自动整理画布布局，消除重叠与混乱。",
+        "operationId": "studio.layout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudioLayoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "一键按专业设计阶段与父子状态关系自动整理画布布局，消除重叠与混乱。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.matting": {
+      "post": {
+        "description": "对指定素材或画板执行本地去背，生成边缘干净的透明 PNG。",
+        "operationId": "studio.matting",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/MattingRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "对指定素材或画板执行本地去背，生成边缘干净的透明 PNG。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.playbook": {
+      "post": {
+        "description": "返回面向 Agent 的双引擎产品设计方法论、4K 成本策略与质量验收清单。",
+        "operationId": "studio.playbook",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EmptyRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "返回面向 Agent 的双引擎产品设计方法论、4K 成本策略与质量验收清单。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.prototype": {
+      "post": {
+        "description": "生成单页、长滑屏页或多画板流程表（支持变尺寸画板），自动拆解为独立页面。",
+        "operationId": "studio.prototype",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrototypeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "生成单页、长滑屏页或多画板流程表（支持变尺寸画板），自动拆解为独立页面。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/studio.system": {
+      "post": {
+        "description": "从风格锚点或选定页面提炼设计系统规范板（色板/字体/按钮/卡片/图标）。",
+        "operationId": "studio.system",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemBoardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "从风格锚点或选定页面提炼设计系统规范板（色板/字体/按钮/卡片/图标）。",
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/upload": {
+      "post": {
+        "operationId": "post_upload_api_upload_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Project",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "filename",
+            "required": false,
+            "schema": {
+              "default": "upload.png",
+              "title": "Filename",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Filename",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Filename"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "流式上传参考图片到项目画布",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/files/artboard/{artboard_id}": {
+      "get": {
+        "operationId": "get_artboard_image_files_artboard__artboard_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "artboard_id",
+            "required": true,
+            "schema": {
+              "title": "Artboard Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "读取画板图片文件",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/files/asset/{asset_id}": {
+      "get": {
+        "operationId": "get_asset_image_files_asset__asset_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "title": "Asset Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "transparent",
+            "required": false,
+            "schema": {
+              "default": "1",
+              "title": "Transparent",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "读取素材图片文件",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/files/block/{block_id}": {
+      "get": {
+        "operationId": "get_block_image_files_block__block_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "block_id",
+            "required": true,
+            "schema": {
+              "title": "Block Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "读取业务块局部高清真源图",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/files/export/{path}": {
+      "get": {
+        "operationId": "get_export_file_files_export__path__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "下载或预览导出交付文件",
+        "tags": [
+          "files"
+        ]
+      }
+    }
+  }
+}

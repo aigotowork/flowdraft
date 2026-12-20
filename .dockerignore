@@ -1,0 +1,16 @@
+.git
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+generated
+web/node_modules
+web/tsconfig.tsbuildinfo
+.pm
+**/.env*
+**/*.key
+**/*.token
+**/*.pem
+**/config.toml
+**/*.sqlite3*
+src/flowdraft/static

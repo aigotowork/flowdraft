@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  --bg-canvas: #f1f4f8;
+  --bg-dot: #cfd8e3;
+  --bg-panel: rgba(255, 255, 255, 0.92);
+  --bg-panel-solid: #ffffff;
+  --bg-elevated: #f6f8fb;
+  --bg-subtle: #f1f5f9;
+  --bg-input: #ffffff;
+  --bg-hover: #eaeff6;
+  --bg-overlay: rgba(15, 23, 42, 0.35);
+  --border: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --violet: #7c3aed;
+  --emerald: #059669;
+  --amber: #d97706;
+  --blue: #2563eb;
+  --rose: #e11d48;
+  --danger: #dc2626;
+  --checker-a: #e2e8f0;
+  --checker-b: #f8fafc;
+  --shadow-float: 0 14px 36px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.075), 0 1px 3px rgba(15, 23, 42, 0.04);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0c1017;
+  --bg-dot: #263042;
+  --bg-panel: rgba(20, 25, 35, 0.9);
+  --bg-panel-solid: #151b26;
+  --bg-elevated: #1b2332;
+  --bg-subtle: #222c3e;
+  --bg-input: #111620;
+  --bg-hover: #263146;
+  --bg-overlay: rgba(2, 6, 23, 0.68);
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #7c8ba1;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.2);
+  --violet: #a78bfa;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --blue: #60a5fa;
+  --rose: #fb7185;
+  --danger: #f87171;
+  --checker-a: #1e293b;
+  --checker-b: #0f172a;
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+/* Independent canvas surface overrides (e.g. dark canvas for light UI designs, or light canvas for dark UI) */
+[data-canvas-surface="light"] {
+  --bg-canvas: #f1f4f8;
+  --bg-dot: #cfd8e3;
+}
+
+[data-canvas-surface="neutral"] {
+  --bg-canvas: #d8dee8;
+  --bg-dot: #b4bfcf;
+}
+
+[data-theme="dark"][data-canvas-surface="neutral"] {
+  --bg-canvas: #1c222d;
+  --bg-dot: #343f52;
+}
+
+[data-canvas-surface="dark"] {
+  --bg-canvas: #0b0f16;
+  --bg-dot: #232c3d;
+}
